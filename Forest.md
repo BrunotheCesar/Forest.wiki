@@ -228,6 +228,7 @@ It’s very satisfying seeing this hash after hitting the wall for some time :)
 I then passed the hash to psexec and accessed the Administrator account!
 
 While svc-alfresco gave us a Powershell shell, the administrator access defaulted to the classic Windows shell. Navigating to Desktop we can see “root.txt”.
+
 ![](https://github.com/BrunotheCesar/Forest/blob/main/image%2027.png?raw=true)
 
 
@@ -260,10 +261,13 @@ THANK YOU for reading and sharing this moment with me! This engagement required 
 In the realm of security testing, if “Forest” were a real client, the recommendations I would provide to patch their systems, would be:
 
 • Disable SMB Null Sessions via GPO
+
 • Disable LDAP anonymous/unauthenticated bind
+
 • Modify account "svc-alfresco" settings to enable Kerberos pre-authentication. If SIEM is in place, configure a security alert to trigger upon Kerberos ticket request in an account with no pre-authentication set up. Security Event 4768 (Kerberos Authentication Ticket request) and Pre-Authentication type "0". This alert will look at potential AS-REP roasting. Then create internal documentation to raise a service ticket if this condition is met.
 
 • Although in this scenario we RDP'd internally, blocking all Internet/incoming RDP as a rule is a good practice. Create temporary exceptions ad-hoc.
+
 • Review security group "Exchange Windows Permissions" permissions and rights.
 
 
